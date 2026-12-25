@@ -1,8 +1,6 @@
-// Lipește aici valorile din Firebase: Project settings → Your apps → Web.
-// Cât timp apiKey este gol, aplicația merge fără conturi, cu progresul salvat pe telefon.
 export default {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyBuAdejxW_CtxTDRtTeGTiCMwa3KN6Cgbs",
+  authDomain: "firma-3755d.firebaseapp.com",
+  projectId: "firma-3755d",
+  appId: "1:660850385180:web:4bc0854d3895b5379d9ad9"
 };
