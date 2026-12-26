@@ -35,7 +35,7 @@ details[open] summary::after{transform:rotate(90deg)}
 .num span{flex:1;min-width:0}
 .bar{height:6px;background:var(--fill);border-radius:9px;overflow:hidden}.bar div{height:100%;background:var(--gold);transition:width .25s}
 .score{font-size:3rem;font-weight:800;color:var(--teal);text-align:center;font-variant-numeric:tabular-nums}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
 nav button{background:none;color:var(--mut);padding:4px 0;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button[aria-current="true"]{color:var(--teal)}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -91,3 +91,4 @@ body{margin:0}
 .auth{display:flex;flex-direction:column;gap:14px}
 .link{background:none;border:0;color:var(--deep);min-height:40px}
 .out{font-size:.8rem;min-height:34px;padding:4px 12px}
+.note{font-size:.88rem;border-left:4px solid var(--gold);padding-left:10px}summary>span{min-width:0;overflow-wrap:anywhere}
