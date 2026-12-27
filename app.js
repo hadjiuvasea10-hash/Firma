@@ -143,11 +143,6 @@ const draw=()=>{const q=plain(i.value.trim()),hit=GLOS.filter(g=>(!c.value||g[1]
 count.textContent=hit.length+' din '+GLOS.length+' termeni';
 out.replaceChildren(...hit.map(g=>el('details',{class:'card'},el('summary',{},el('span',{},g[0])),p(g[2]),g[4]?p(g[4],'note'):null,p(g[1]+' · '+g[3],'mut'))));out.hidden=!hit.length};
 i.oninput=draw;c.onchange=draw;draw();return[field('Caută un termen',i),field('Categorie',c),count,out]}
-function glosTest(){const box=el('div',{class:'stack'});
-const start=()=>{const qs=pick(GLOS,8);let k=0,good=0;const step=()=>{if(k===qs.length){confetti();box.replaceChildren(card(el('div',{class:'score'},good+' / 8'),p(good>5?'Foarte bine!':'Mai încearcă o dată.','mut')),el('button',{class:'cta',onclick:start},'Alți 8 termeni'));return}
-const g=qs[k],same=GLOS.filter(x=>x!==g&&x[1]===g[1]),wrong=pick(same,3);if(wrong.length<3)wrong.push(...pick(GLOS.filter(x=>x[1]!==g[1]),3-wrong.length));
-const next=el('button',{class:'cta',onclick:()=>{k++;step()}},'Continuă'),fill=el('div',{style:'width:'+k/8*100+'%'});next.disabled=true;
-box.replaceChildren(el('div',{class:'bar'},fill),p('Ce termen se potrivește definiției?','mut'),quiz([g[2],g[0],...wrong.map(x=>x[0])],ok=>{if(ok)good++;next.disabled=false;fill.style.width=(k+1)/8*100+'%'}),next)};step()};start();return box}
 /* glosarul intră în toate secțiunile */
 const BASE=MC.length;
 GLOS.forEach(g=>{const same=GLOS.filter(x=>x!==g&&x[1]===g[1]),wrong=pick(same,3);if(wrong.length<3)wrong.push(...pick(GLOS.filter(x=>x[1]!==g[1]),3-wrong.length));MC.push(['Ce termen se potrivește definiției: „'+g[2]+'”',g[0],...wrong.map(x=>x[0])])});
@@ -262,10 +257,7 @@ h2('Departamente'),el('div',{class:'group'},...Object.entries(FUNC).map(([k,v])=
 h2('Noțiuni pe teme'),el('div',{class:'group'},...themes()),
 fold('Documente',table(['Domeniu','Documente'],[['Resurse umane','CV, scrisoare de intenție, fișa postului, ordin de angajare, pontaj'],['Contabilitate','Factură fiscală, ordin de plată, dispoziție de încasare și de plată'],['Comercial','Act de achiziție, scrisoare de ofertă și de comandă'],['Generale','Plan de afaceri, regulament intern, catalog, lista de prețuri']])),
 fold('Formule',list(['TVA = preț fără TVA × 20%','Preț fără TVA = preț cu TVA ÷ 1,2','CAM = brut × 9%','Impozit = (brut − CAM − 2.475) × 12%','Net = brut − CAM − impozit']))]},
-'Glosar':()=>{const box=el('div',{class:'stack'});
-const sub={'Termeni':glosList,'Test':()=>[glosTest()]};
-const seg=el('div',{class:'seg'},...Object.keys(sub).map(n=>el('button',{onclick:()=>go(n)},n)));
-const go=n=>{[...seg.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));box.replaceChildren(...sub[n]())};go('Termeni');return[seg,box]},
+'Glosar':glosList,
 'Teste':()=>{const box=el('div',{class:'stack'});
 const sub={'Grilă':()=>[p('Alege un singur răspuns.','mut'),lesson()],
 'Exerciții':()=>[h2('5 spații libere'),again('Alte enunțuri',()=>el('div',{class:'stack'},...pick(GAP,5).map(g=>textCheck(g[0],g[1])))),h2('Potrivire A – B'),again('Alt set',()=>matching(pick(PAIRS,1)[0])),h2('Adevărat sau fals'),again('Alte afirmații',()=>tfItem(false)),h2('Ordinea etapelor'),again('Încă o dată',()=>orderItem()),h2('Lansare'),...LQ.map(q=>textCheck(q[0],q[1]))]};
