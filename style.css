@@ -92,3 +92,9 @@ body{margin:0}
 .link{background:none;border:0;color:var(--deep);min-height:40px}
 .out{font-size:.8rem;min-height:34px;padding:4px 12px}
 .note{font-size:.88rem;border-left:4px solid var(--gold);padding-left:10px}summary>span{min-width:0;overflow-wrap:anywhere}
+.opt[aria-pressed="true"],.score-row button[aria-pressed="true"]{border-color:var(--teal);background:var(--soft)}
+.score-row{display:flex;flex-wrap:wrap;gap:8px}.score-row button{min-width:46px}
+.paper{background:#fff;color:#1d1d24;border:2px solid #1d1d24;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:.85rem}
+.paper h3{text-align:center;margin:0}.stamp{align-self:center;color:#b3261e;border:2px solid #b3261e;border-radius:6px;padding:2px 8px;font-weight:800;font-size:.72rem;text-align:center}
+.ln{display:flex;flex-wrap:wrap;gap:4px 8px;border-bottom:1px solid #ccc;padding-bottom:4px}.fv{overflow-wrap:anywhere;min-width:0}.fv sup{background:#7c3aed;color:#fff;border-radius:8px;padding:0 5px;margin-right:3px;font-weight:800}
+.paper .wrong{background:#ffe1de;color:#8c1d18}.paper table{border-collapse:collapse;font-size:.75rem}.paper th,.paper td{border:1px solid #888;padding:4px 6px;text-align:left}.paper .sum td{font-weight:800}.legend{font-size:.86rem;padding-left:20px}

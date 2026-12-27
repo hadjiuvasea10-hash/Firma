@@ -37,7 +37,10 @@ const MC=[
 ['Care sunt cei 4 P din mixul de marketing?','Produs, preț, plasare, promovare','Plan, personal, profit, piață','Produs, profit, publicitate, plată','Preț, personal, proces, producție'],
 ['Ce parte din planul de afaceri arată sursele de finanțare?','Planul financiar','Planul de marketing','Descrierea produsului','Pagina de titlu'],
 ['Care este cota standard a TVA?','20%','12%','8%','9%'],
-['Ce înseamnă B2B?','Vânzare între firme','Vânzare către persoane fizice','Vânzare de la bancă la client','Vânzare doar online']];
+['Ce înseamnă B2B?','Vânzare între firme','Vânzare către persoane fizice','Vânzare de la bancă la client','Vânzare doar online'],
+['Cine face parte din departamentul managerial?','Directorul și directorul adjunct','Casierul și contabilul','Marketerul și agentul comercial','Secretarul și juristul'],
+['Cine îl înlocuiește pe director când lipsește?','Directorul adjunct','Contabilul-șef','Consilierul juridic','Managerul de resurse umane'],
+['Care departament coordonează toată firma și semnează ordinele?','Managerial','Marketing','Secretariat','Aprovizionare și desfacere']];
 const GAP=[
 ['Firma de exercițiu este o firmă ……, care imită activitatea uneia reale.',['simulata','virtuala']],
 ['Rețeaua firmelor de exercițiu este condusă de …… Firmelor de Exercițiu.',['centrala']],
@@ -52,13 +55,15 @@ const GAP=[
 ['Impozitul pe venit din salariu este de …… %.',['12']],
 ['Candidatul la un post depune un …… și o scrisoare de intenție.',['cv']],
 ['Mixul de marketing include produsul, prețul, plasarea și …….',['promovarea','promovare']],
-['Analiza punctelor forte și slabe se numește analiza …….',['swot']]];
+['Analiza punctelor forte și slabe se numește analiza …….',['swot']],
+['Directorul și directorul adjunct formează departamentul …….',['managerial','management']]];
 const PAIRS=[
 [['Dispoziție de încasare','numerar primit în casierie'],['Dispoziție de plată','numerar eliberat din casierie'],['Factură fiscală','vânzarea mărfii'],['Act de achiziție','cumpărare de la persoană fizică'],['Fișa postului','atribuțiile angajatului']],
 [['Resurse umane','recrutare și angajare'],['Marketing','studii de piață și promovare'],['Financiar-contabil','salarii și impozite'],['Aprovizionare și desfacere','furnizori și vânzări'],['Secretariat','corespondență și arhivă']],
 [['CV','parcursul candidatului'],['Organigramă','structura firmei'],['Pontaj','timpul lucrat'],['Regulament intern','regulile din firmă'],['Catalog','produsele oferite']],
+[['Director','conduce și reprezintă firma'],['Director adjunct','înlocuiește directorul'],['Planificare','stabilirea obiectivelor'],['Control','verificarea rezultatelor'],['Motivare','stimularea angajaților']],
 [['B2B','vânzare către firme'],['B2C','vânzare către persoane'],['TVA','taxă pe valoarea adăugată'],['Profit','venituri minus cheltuieli'],['SWOT','analiza situației firmei']]];
-const FUNC={'Aprovizionare și desfacere (Comercial)':'Studiază cererea și oferta, caută furnizori, cumpără și vinde, negociază, stabilește prețuri, ține evidența stocului, scrie oferte și comenzi.',
+const FUNC={'Managerial (director și director adjunct)':'Directorul conduce firma: planifică, organizează, coordonează, motivează și controlează; reprezintă firma, semnează documentele și ordinele. Directorul adjunct îl ajută, coordonează departamentele și îl înlocuiește în lipsă.','Aprovizionare și desfacere (Comercial)':'Studiază cererea și oferta, caută furnizori, cumpără și vinde, negociază, stabilește prețuri, ține evidența stocului, scrie oferte și comenzi.',
 'Resurse umane':'Planifică personalul, recrutează, selectează și angajează, întocmește fișe de post și pontaj, motivează și instruiește.','Marketing':'Face studii de piață, stabilește produsul, prețul, plasarea și promovarea, pregătește materiale publicitare și catalogul.',
 'Financiar-contabil':'Înregistrează operațiunile, face încasări și plăți, calculează salarii, impozite și taxe, întocmește dări de seamă.','Secretariat și juridic':'Corespondență, arhivă și protocol; contracte și respectarea legislației.'};
 const SOL=[
@@ -120,10 +125,11 @@ const nb=(lab,val)=>{const i=el('input',{inputmode:'decimal',autocomplete:'off'}
 const short=x=>x.replace(/FE |SRL|[„”]/g,'').trim();const head=[txt('Furnizor',[short(se)]),txt('Cod fiscal furnizor',[cf]),txt('Cumpărător',[short(cl)]),txt('Seria facturii',[ser]),txt('Numărul facturii',[String(nr)]),txt('Data',[data])];
 const body=lines.map((l,k)=>el('div',{class:'card'},h3((k+1)+'. '+l.n+' ('+l.c+') · '+l.q+' buc × '+l.u+' lei cu TVA'),nb('Rând '+(k+1)+': valoare fără TVA',l.net),nb('Rând '+(k+1)+': TVA',l.v),nb('Rând '+(k+1)+': total cu TVA',l.t)));
 const foot=[nb('Total fără TVA',N),nb('Total TVA',V),nb('Total de plată',T)];const fb=el('div');
-return card(h3('Completează factura fiscală'),p('Date: factura seria '+ser+' nr. '+nr+' din '+data+'. Vânzător: '+se+', cod fiscal '+cf+'. Cumpărător: '+cl+'.'),...head,...body,...foot,el('button',{class:'cta',onclick:()=>{const wrong=items.filter(x=>{const g=x.test();x.i.className=g?'ok':'bad';return!g});fb.replaceChildren(wrong.length?list(wrong.map(x=>x.sol)):p('Factura este corectă.'));done&&done(!wrong.length)}},'Verifică factura'),fb)}
+return card(h3('Completează factura fiscală'),p('Date: factura seria '+ser+' nr. '+nr+' din '+data+'. Vânzător: '+se+', cod fiscal '+cf+'. Cumpărător: '+cl+'.'),...head,...body,...foot,el('button',{class:'cta',onclick:()=>{const wrong=items.filter(x=>{const g=x.test();x.i.className=g?'ok':'bad';return!g});fb.replaceChildren(wrong.length?list(wrong.map(x=>x.sol)):p('Factura este corectă.'));const v=i=>items[i].i.value,bd=i=>!items[i].test();const n=lines.length,fi=6+n*3;
+fb.append(invoiceDoc({f:v(0),fcod:v(1),c:v(2),serie:v(3),nr:v(4),data:v(5),livrare:v(5),rows:lines.map((l,k)=>{const r=[l.n,'buc',String(l.q),fmt(l.net/l.q),v(6+k*3),'20%',v(7+k*3),v(8+k*3)];r.bad=[0,0,0,0,bd(6+k*3),0,bd(7+k*3),bd(8+k*3)];return r}),net:v(fi),vat:v(fi+1),total:v(fi+2),bad:{f:bd(0),fcod:bd(1),c:bd(2),serie:bd(3),nr:bd(4),data:bd(5),livrare:bd(5),net:bd(fi),vat:bd(fi+1),total:bd(fi+2)}}));done&&done(!wrong.length)}},'Verifică și generează factura'),fb)}
 
 function lesson(){const box=el('div',{class:'stack'});
-const start=()=>{const qs=pick(MC,8);let k=0,good=0;const step=()=>{if(k===qs.length){confetti();box.replaceChildren(card(el('div',{class:'score'},good+' / 8'),p(good>5?'Foarte bine!':'Mai încearcă o dată.','mut')),el('button',{class:'cta',onclick:start},'Lecție nouă'));return}
+const start=()=>{const qs=shuffle([...pick(MC.slice(0,BASE),4),...pick(MC.slice(BASE),4)]);let k=0,good=0;const step=()=>{if(k===qs.length){confetti();box.replaceChildren(card(el('div',{class:'score'},good+' / 8'),p(good>5?'Foarte bine!':'Mai încearcă o dată.','mut')),el('button',{class:'cta',onclick:start},'Lecție nouă'));return}
 const next=el('button',{class:'cta',onclick:()=>{k++;step()}},'Continuă'),fill=el('div',{style:'width:'+k/8*100+'%'});next.disabled=true;
 box.replaceChildren(el('div',{class:'bar'},fill),quiz(qs[k],ok=>{if(ok)good++;next.disabled=false;fill.style.width=(k+1)/8*100+'%'}),next)};step()};start();return box}
 /* pagini */
@@ -142,6 +148,108 @@ const start=()=>{const qs=pick(GLOS,8);let k=0,good=0;const step=()=>{if(k===qs.
 const g=qs[k],same=GLOS.filter(x=>x!==g&&x[1]===g[1]),wrong=pick(same,3);if(wrong.length<3)wrong.push(...pick(GLOS.filter(x=>x[1]!==g[1]),3-wrong.length));
 const next=el('button',{class:'cta',onclick:()=>{k++;step()}},'Continuă'),fill=el('div',{style:'width:'+k/8*100+'%'});next.disabled=true;
 box.replaceChildren(el('div',{class:'bar'},fill),p('Ce termen se potrivește definiției?','mut'),quiz([g[2],g[0],...wrong.map(x=>x[0])],ok=>{if(ok)good++;next.disabled=false;fill.style.width=(k+1)/8*100+'%'}),next)};step()};start();return box}
+/* glosarul intră în toate secțiunile */
+const BASE=MC.length;
+GLOS.forEach(g=>{const same=GLOS.filter(x=>x!==g&&x[1]===g[1]),wrong=pick(same,3);if(wrong.length<3)wrong.push(...pick(GLOS.filter(x=>x[1]!==g[1]),3-wrong.length));MC.push(['Ce termen se potrivește definiției: „'+g[2]+'”',g[0],...wrong.map(x=>x[0])])});
+const SIMPLE=GLOS.filter(g=>!/[()\/–]/.test(g[0])&&g[0].split(' ').length<=3);
+SIMPLE.forEach(g=>GAP.push(['Completează termenul: _____ — '+g[2],[g[0]]]));
+const SHORT=shuffle(SIMPLE.filter(g=>g[2].length<=90));
+for(let i=0;i+5<=SHORT.length;i+=5)PAIRS.push(SHORT.slice(i,i+5).map(g=>[g[0],g[2]]));
+const DEPT={'Managerial (director și director adjunct)':'Organizare/Management','Aprovizionare și desfacere (Comercial)':'Aprovizionare și Desfacere','Resurse umane':'Resurse Umane','Marketing':'Marketing','Financiar-contabil':'Financiar-Contabil','Secretariat și juridic':'Secretariat'};
+const theme=g=>g[0].startsWith('Activitatea ')?'Secretariat':g[1];
+const terms=c=>GLOS.filter(g=>theme(g)===c).map(g=>el('p',{},el('b',{},g[0]+': '),g[2]));
+const themes=()=>[...new Set(GLOS.map(theme))].filter(c=>!Object.values(DEPT).includes(c)).map(c=>fold(c,...terms(c)));
+const defQ=(g,d)=>open('Definește: '+g[0],[p(g[2])],d);
+/* factura și dispoziția generate */
+const inp=(v,extra)=>el('input',{value:v==null?'':String(v),autocomplete:'off',...extra});
+const mark=(n,v,bad)=>el('span',{class:'fv'+(bad?' wrong':'')},el('sup',{},String(n)),v||'—');
+const legend=items=>el('ol',{class:'legend'},...items.map(x=>el('li',{},el('b',{},x[0]+': '),x[1])));
+const paper=(...k)=>el('div',{class:'paper'},el('div',{class:'stamp'},'MODEL DIDACTIC · fără valoare juridică'),...k);
+function invoiceDoc(d){const b=d.bad||{},m=(n,k)=>mark(n,d[k],b[k]);const line=(label,...k)=>el('div',{class:'ln'},el('b',{},label),...k);
+const cell=(v,bad)=>el('td',bad?{class:'wrong'}:{},v||'—');
+const tb=el('table',{},el('thead',{},el('tr',{},...['Denumirea (10)','UM','Cant. (11)','Preț unitar fără TVA (12)','Valoare fără TVA (13)','Cota TVA','Suma TVA (14)','Valoare cu TVA (15)'].map(x=>el('th',{},x)))),
+el('tbody',{},...d.rows.map(r=>el('tr',{},...r.map((v,i)=>cell(v,r.bad&&r.bad[i])))),el('tr',{class:'sum'},el('td',{colspan:'4'},'Total (16)'),cell(d.net,b.net),el('td',{},''),cell(d.vat,b.vat),cell(d.total,b.total))));
+return el('div',{class:'stack'},paper(el('h3',{},'FACTURA FISCALĂ'),line('Seria și numărul:',m(1,'serie'),m(1,'nr')),line('Data eliberării:',m(2,'data')),line('Data livrării:',m(3,'livrare')),
+line('Furnizor:',m(4,'f'),m(5,'fcod'),m(6,'fbanca')),line('Cumpărător:',m(7,'c'),m(5,'ccod'),m(6,'cbanca')),line('Delegația:',m(8,'deleg')),line('Încărcare → descărcare:',m(9,'incarcare'),m(9,'descarcare')),
+el('small',{},'Glisează tabelul ca să vezi toate coloanele.'),el('div',{class:'scroll'},tb),line('Permis livrarea:',mark(17,d.permis)),line('Predat:',mark(18,d.predat)),line('Primit:',mark(19,d.primit))),
+card(h3('Ce se scrie în fiecare loc'),legend([['1 Seria și numărul','sunt tipărite pe formular și identifică factura'],['2 Data eliberării','ziua în care întocmești factura'],['3 Data livrării','ziua în care marfa sau serviciul ajunge la client'],['4 Furnizor','firma care vinde, cu adresa'],['5 Cod fiscal și cod TVA','din certificatele primite de la Centrală'],['6 Cont bancar și bancă','contul în care cumpărătorul plătește'],['7 Cumpărător','firma care primește marfa, cu adresa'],['8 Delegația','cine ridică marfa și cu ce delegație'],['9 Puncte de încărcare și descărcare','de unde pleacă și unde ajunge marfa'],['10–11 Denumire, UM, cantitate','ce vinzi și cât'],['12 Preț unitar','fără TVA; dacă prețul are TVA, îl împarți la 1,2'],['13 Valoare fără TVA','cantitate × preț fără TVA'],['14 Suma TVA','valoarea fără TVA × 20%'],['15 Valoare cu TVA','valoare fără TVA + TVA'],['16 Total','adunarea tuturor rândurilor'],['17 Permis livrarea','semnează persoana care aprobă, de regulă directorul'],['18 Predat','semnează vânzătorul'],['19 Primit','semnează cumpărătorul sau delegatul']]),p('Formular simplificat pentru învățare. Pe factura tipărită ordinea rubricilor poate diferi.','mut')))}
+function invoiceMaker(){const v={serie:'FE',nr:'000123',data:'27.12.2026',livrare:'27.12.2026',f:'FE „Firma mea” SRL, mun. Chișinău, str. M. Costin 26/2, of. 223',fcod:'c/f 1001003250100, TVA 0309012',fbanca:'MD0000102224000101, banca CFEM, MD2X001',c:'FE „Firma Ta” SRL, mun. Chișinău',ccod:'c/f 1001003250200, TVA 0309013',cbanca:'MD0000102224000202, banca CFEM',deleg:'nr. 7 din 27.12.2026, Magu Viorica',incarcare:'Chișinău, str. M. Costin 26/2',descarcare:'Chișinău, sediul cumpărătorului',permis:'Directorul',predat:'Grosu Sergiu',primit:'Magu Viorica'};
+const names={serie:'Seria',nr:'Numărul',data:'Data eliberării',livrare:'Data livrării',f:'Furnizor și adresa',fcod:'Cod fiscal și TVA furnizor',fbanca:'Cont și banca furnizorului',c:'Cumpărător și adresa',ccod:'Cod fiscal și TVA cumpărător',cbanca:'Cont și banca cumpărătorului',deleg:'Delegația',incarcare:'Punct de încărcare',descarcare:'Punct de descărcare',permis:'Permis livrarea',predat:'Predat',primit:'Primit'};
+const f={};Object.keys(v).forEach(k=>f[k]=inp(v[k]));
+const lines=[['Hârtie A4','pachet','80','60','da'],['Marchere','buc','50','8','nu'],['','buc','','','nu']].map((l,i)=>{const x=[inp(l[0]),inp(l[1]),inp(l[2],{inputmode:'decimal'}),inp(l[3],{inputmode:'decimal'}),el('select',{},el('option',{value:'nu'},'Preț fără TVA'),el('option',{value:'da'},'Preț cu TVA inclus'))];x[4].value=l[4];return{x,box:el('div',{class:'card'},h3('Produsul '+(i+1)),field('Denumire',x[0]),field('Unitate de măsură',x[1]),field('Cantitate',x[2]),field('Preț unitar, lei',x[3]),field('Cum e dat prețul',x[4]))}});
+const out=el('div',{class:'stack'}),msg=p('','mut');
+const gen=()=>{let N=0,V=0,T=0;const rows=[];lines.forEach(({x})=>{const q=num(x[2].value),pr=num(x[3].value);if(!x[0].value.trim()||!(q>0)||!(pr>0))return;const unit=x[4].value==='da'?pr/1.2:pr;const net=r2(x[4].value==='da'?r2(q*pr)/1.2:q*pr),vat=x[4].value==='da'?r2(r2(q*pr)-net):r2(net*.2),tot=r2(net+vat);N+=net;V+=vat;T+=tot;rows.push([x[0].value,x[1].value,x[2].value,fmt(unit),fmt(net),'20%',fmt(vat),fmt(tot)])});
+if(!rows.length){msg.textContent='Completează cel puțin un produs: denumire, cantitate și preț.';out.replaceChildren();return}msg.textContent='';
+const d={rows,net:fmt(N),vat:fmt(V),total:fmt(T)};Object.keys(f).forEach(k=>d[k]=f[k].value);out.replaceChildren(invoiceDoc(d));out.scrollIntoView({behavior:'smooth'})};
+return el('div',{class:'stack'},card(h3('Generează o factură'),p('Schimbă datele și apasă butonul. Vei vedea unde ajunge fiecare.','mut'),...Object.keys(v).slice(0,10).map(k=>field(names[k],f[k])),...lines.map(l=>l.box),...Object.keys(v).slice(10).map(k=>field(names[k],f[k])),el('button',{class:'cta',onclick:gen},'Generează factura'),msg),out)}
+
+/* itemii după modelul de test; fiecare raportează punctele prin done */
+function tvaItem(model,done){const price=model?240:rnd(2,40)*60,t=r2(price/6),base=r2(price-t);const opts=[t,r2(price*.2),r2(t*1.5)].sort((a,b)=>a-b).map(x=>fmt(x)+' lei');opts.push('Niciun răspuns nu este corect');
+let choice=null;const fb=el('div');const btns=opts.map(o=>el('button',{class:'opt',onclick:e=>{choice=o;btns.forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget))}},o));const i=inp('',{inputmode:'decimal'});
+return card(h3('Care este suma TVA pentru un serviciu cu prețul de '+price+' lei inclusiv TVA (cota 20%)?'),...btns,field('Argumentare: prețul fără TVA, lei',i),el('button',{class:'cta',onclick:()=>{const a=choice===fmt(t)+' lei',b=Math.abs(num(i.value)-base)<=.02;btns.forEach(x=>{x.classList.remove('ok','bad');if(x.textContent===fmt(t)+' lei')x.classList.add('ok');else if(x.textContent===choice)x.classList.add('bad')});i.className=b?'ok':'bad';fb.replaceChildren(p('Preț fără TVA = '+price+' ÷ 1,2 = '+fmt(base)+'; TVA = '+price+' − '+fmt(base)+' = '+fmt(t)+' lei.'));done&&done(a+b)}},'Verifică'),fb)}
+const FILL=[['…… este documentul contabil primar cu regim special care confirmă livrarea de bunuri, prestarea de servicii sau executarea de lucrări și servește drept bază pentru evidența contabilă și fiscală.',['Factura fiscală','factura','factura fiscala']],
+['Pentru a retrage din cont suma pentru salarii, în firma de exercițiu se întocmește …….',['Delegația','delegatie','delegatia']],
+['Documentul în care se evidențiază lunar timpul lucrat de angajați este …….',['Tabelul de pontaj','pontaj','pontajul','tabel de pontaj']],
+['Plata prin virament între conturile firmelor se face prin …….',['Ordinul de plată','ordin de plata','ordinul de plata']],
+['Reprezentarea grafică a structurii firmei se numește …….',['Organigrama','organigrama','organigramă']],
+['Înainte de a începe activitatea, firma de exercițiu se înregistrează la …….',['CFEM','Centrala Firmelor de Exercițiu','Centrala']]];
+function fillItem(model,done){const got=[0,0];return el('div',{class:'stack'},...(model?FILL.slice(0,2):pick(FILL,2)).map((g,i)=>textCheck(g[0],g[1],ok=>{got[i]=ok?1:0;done&&done(got[0]+got[1])})))}
+const TF=[['Recrutarea angajaților în firma de exercițiu se face în baza CV-ului și a scrisorii de intenție.',true,'Candidatul depune CV și scrisoare de intenție.'],
+['Pe piața firmelor de exercițiu nu există concurenți cu același domeniu de activitate ca al firmei tale.',false,'Pot exista mai multe firme cu același domeniu.'],
+['Planul de afaceri poate fi accesat de orice categorie de utilizatori.',false,'Conține informații interne; se arată celor interesați: fondatori, manageri, bănci, investitori.'],
+['Directorul adjunct îl înlocuiește pe director în lipsa acestuia.',true,'Este rolul de bază al adjunctului.'],
+['Firma de exercițiu face tranzacții cu bani și mărfuri reale.',false,'Banii și mărfurile sunt virtuale.'],
+['Factura fiscală confirmă livrarea mărfii.',true,'Este document primar cu regim special.'],
+['Dispoziția de plată se folosește pentru a primi numerar în casierie.',false,'Pentru primire se folosește dispoziția de încasare.'],
+['Prima de asigurare medicală de 9% se reține din salariul angajatului.',true,'Este suportată integral de angajat.']];
+function tfItem(model,done){const set=model?TF.slice(0,4):pick(TF,4),ans=[];const fb=el('div');const rows=set.map((s,i)=>{const bs=['A','F'].map(x=>el('button',{class:'opt',onclick:()=>{ans[i]=x==='A';bs.forEach(b=>b.setAttribute('aria-pressed',b.textContent===(x==='A'?'Adevărat':'Fals')))}},x==='A'?'Adevărat':'Fals'));return{bs,box:el('div',{class:'stack'},p((i+1)+'. '+s[0]),el('div',{class:'row'},...bs))}});
+return card(h3('Adevărat sau fals?'),...rows.map(r=>r.box),el('button',{class:'cta',onclick:()=>{let n=0;rows.forEach((r,i)=>{r.bs.forEach((b,j)=>{b.classList.remove('ok','bad');const val=j===0;if(val===set[i][1])b.classList.add('ok');else if(ans[i]===val)b.classList.add('bad')});if(ans[i]===set[i][1])n++});fb.replaceChildren(list(set.map((s,i)=>(i+1)+'. '+(s[1]?'Adevărat':'Fals')+': '+s[2])));done&&done(n)}},'Verifică'),fb)}
+const AB=[['Misiunea','Să oferim fiecărui client o experiență adaptată automobilului și așteptărilor sale, prin servicii de detailing făcute cu atenție.'],['Viziunea','FE va fi recunoscută prin încrederea pe care o oferă clienților și prin transformarea fiecărei vizite într-o experiență pozitivă.'],['Obiectiv pe termen lung','Până la finalul semestrului II, rată de revenire a clienților de cel puțin 50%.'],['Foaie de antet','O pagină fizică sau digitală care are sus datele de identificare ale companiei.'],['Slogan','Element publicitar cel mai des reținut, care creează imaginea firmei.']];
+function abItem(model,done){const set=model?AB:pick(PAIRS,1)[0],vals=shuffle(set.map(x=>x[1])),L='abcdefgh',fb=el('div');const sels=set.map(()=>el('select',{},el('option',{value:''},'Alege litera…'),...vals.map((v,i)=>el('option',{value:v},L[i]+')'))));
+return card(h3('Asociază coloana A cu coloana B'),el('div',{},...vals.map((v,i)=>p(L[i]+') '+v))),...set.map((x,i)=>field((i+1)+'. '+x[0],sels[i])),el('button',{class:'cta',onclick:()=>{let n=0;sels.forEach((s,i)=>{const g=s.value===set[i][1];s.className=g?'ok':'bad';if(g)n++});fb.replaceChildren(p('Corect: '+set.map((x,i)=>(i+1)+' – '+L[vals.indexOf(x[1])]).join(', ')));done&&done(n)}},'Verifică'),fb)}
+function selfScore(q,labels,model,max,done){const ts=labels.map(()=>el('textarea',{rows:'3'})),ans=el('div',{class:'stack'},...model);ans.hidden=true;
+const bar=el('div',{class:'score-row'},...Array.from({length:max+1},(_,i)=>el('button',{onclick:e=>{[...bar.children].forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget));done&&done(i)}},String(i))));
+const self=el('div',{class:'stack'},p('Compară și alege câte puncte îți dai:','mut'),bar);self.hidden=true;
+return card(h3(q),...labels.map((l,i)=>field(l,ts[i])),el('button',{class:'cta',onclick:()=>{ans.hidden=false;self.hidden=!done}},'Arată răspunsul model'),ans,self)}
+const CONFLICT=['O parte din angajați refuză să participe la lansare. Propune 3 soluții pentru conflict.',['Discuție cu echipa ca să afli motivul refuzului, moderată de manager.','Împărțirea rolurilor după abilități și preferințe, cu sarcini clare.','Motivare: recunoaștere, diplome, implicare în decizii; la nevoie, amintirea obligațiilor din regulamentul intern.']];
+const solItem=(model,done)=>{const s=model?CONFLICT:pick([CONFLICT,...SOL],1)[0];return selfScore(s[0],['Soluția 1','Soluția 2','Soluția 3'],[list(s[1])],6,done)};
+const swotItem=(model,done)=>selfScore('Analiza SWOT (câte 2) pentru serviciul firmei tale de exercițiu',['Puncte forte','Puncte slabe','Oportunități','Riscuri'],[p('Exemplu pentru o firmă de servicii. Scrie varianta firmei tale.','mut'),list(['Puncte forte: echipă instruită; servicii adaptate clientului.','Puncte slabe: firmă nouă, puțin cunoscută; buget mic de promovare.','Oportunități: târguri ale firmelor de exercițiu; cerere în creștere.','Riscuri: concurenți cu același serviciu; scumpirea materialelor.'])],8,done);
+const STEPS=['Identificarea nevoilor de aprovizionare','Căutarea furnizorilor','Confruntarea ofertelor','Negocierea cu furnizorii','Efectuarea comenzii','Completarea actului de achiziție','Completarea delegației de retragere a numerarului','Completarea dispoziției de plată'];
+function orderItem(model,done){const fb=el('div');const items=shuffle(STEPS).map(s=>({s,sel:el('select',{},el('option',{value:''},'Pasul…'),...STEPS.map((_,i)=>el('option',{value:String(i+1)},String(i+1))))}));
+return card(h3('Studiu de caz: ordonează etapele comenzii'),p('O colaboratoare din departamentul comercial are de efectuat o comandă. Dă fiecărei etape numărul ei.','mut'),...items.map(x=>field(x.s,x.sel)),el('button',{class:'cta',onclick:()=>{let n=0;items.forEach(x=>{const g=+x.sel.value===STEPS.indexOf(x.s)+1;x.sel.className=g?'ok':'bad';if(g)n++});fb.replaceChildren(el('ol',{},...STEPS.map(s=>el('li',{},s))),p('Ordine model. Verifică cu profesorul pașii de la final (act de achiziție și numerar).','mut'));done&&done(n)}},'Verifică'),fb)}
+function checkFields(defs,done,after){const inputs=defs.map(d=>inp('',d.text?{}:{inputmode:'decimal'})),fb=el('div',{class:'stack'});
+return{fields:defs.map((d,i)=>field(d.label,inputs[i])),button:el('button',{class:'cta',onclick:()=>{const good=defs.map((d,i)=>{const g=d.text?d.val.some(a=>norm(inputs[i].value).includes(norm(a))):Math.abs(num(inputs[i].value)-d.val)<=.02;inputs[i].className=g?'ok':'bad';return g});
+fb.replaceChildren(good.every(Boolean)?p('Totul este corect.'):list(defs.filter((d,i)=>!good[i]).map(d=>d.label+': '+(d.text?d.val[0]:fmt(d.val)))));if(after)fb.append(after(inputs,good));done&&done(good)}},'Verifică'),fb}}
+function payItem(model,done){const brut=model?12500:rnd(16,44)*500,pam=r2(brut*.09),base=r2(brut-pam-2475),tax=r2(base*.12),net=r2(brut-pam-tax);
+const c=checkFields([{label:'1. Suma lunară a scutirilor',val:2475},{label:'2. PAM datorată de angajat',val:pam},{label:'3. Venitul impozabil',val:base},{label:'4. Impozitul pe venit reținut',val:tax},{label:'5. Venitul net',val:net}],g=>done&&done(g.filter(Boolean).length*2));
+return card(h3('Calculează salariul'),p('Economistul beneficiază de scutire personală. În martie 2026 a primit salariu brut de '+fmt(brut)+' lei.'),...c.fields,c.button,c.fb,fold('Rezolvarea',list(['Scutire = 29.700 ÷ 12 = 2.475','PAM = brut × 9%','Venit impozabil = brut − PAM − 2.475','Impozit = venit impozabil × 12%','Net = brut − PAM − impozit'])))}
+function salesItem(model,done){const data=(model?[[500,600,800,25],[400,500,600,36],[300,350,400,42]]:[0,1,2].map(()=>[rnd(2,9)*50,rnd(3,10)*50,rnd(4,12)*50,rnd(15,60)])).map(r=>{const q=r[0]+r[1]+r[2],net=q*r[3];return{r,q,net,vat:r2(net*.2),tot:r2(net*1.2)}});
+const sum=k=>r2(data.reduce((s,x)=>s+x[k],0));const defs=[];data.forEach((x,i)=>defs.push({label:'Serviciul '+(i+1)+': suma TVA',val:x.vat},{label:'Serviciul '+(i+1)+': total cu TVA',val:x.tot}));defs.push({label:'Total TVA',val:sum('vat')},{label:'Total vânzări cu TVA',val:sum('tot')});
+const c=checkFields(defs,g=>done&&done(g.filter(Boolean).length*1.5));
+return card(h3('Vânzări planificate ianuarie–martie 2026'),table(['Serviciu','Ian.','Feb.','Mar.','Preț fără TVA'],data.map((x,i)=>[i+1,...x.r])),p('Completează sumele pentru toată perioada de 3 luni.','mut'),...c.fields,c.button,c.fb,fold('Rezolvarea',list(data.map((x,i)=>'Serviciul '+(i+1)+': '+x.q+' × '+x.r[3]+' = '+fmt(x.net)+'; TVA '+fmt(x.vat)+'; cu TVA '+fmt(x.tot)))))}
+function cashItem(model,done){const q1=model?80:rnd(2,15)*10,p1=model?60:rnd(4,12)*6,q2=model?50:rnd(2,10)*10,p2=model?8:rnd(5,30),data=model?'12.05.2022':rnd(10,27)+'.12.2026';
+const t1=q1*p1,n2=q2*p2,total=r2(t1+n2*1.2),vat=r2(t1/6+n2*.2);
+const c=checkFields([{label:'Data',val:[data],text:1},{label:'Organizația care primește banii',val:['Firma Mea'],text:1},{label:'Cod fiscal',val:['1001003250100'],text:1},{label:'Primit de la (nume)',val:['Magu Viorica','Viorica Magu','Magu'],text:1},{label:'Temeiul (pentru ce s-a plătit)',val:['vanzar','marf','hartie','factur'],text:1},{label:'Suma totală, lei',val:total},{label:'Inclusiv TVA, lei',val:vat},{label:'Casier',val:['Grosu Sergiu','Sergiu Grosu','Grosu'],text:1}],g=>done&&done(g.filter(Boolean).length),
+(x,g)=>{const m=(n,i)=>mark(n,x[i].value,!g[i]);const line=(l,...k)=>el('div',{class:'ln'},el('b',{},l),...k);return el('div',{class:'stack'},paper(el('h3',{},'DISPOZIȚIE DE ÎNCASARE A NUMERARULUI'),line('Organizația:',m(2,1)),line('Cod fiscal:',m(3,2)),line('Data:',m(1,0)),line('Primit de la:',m(4,3)),line('Temei:',m(5,4)),line('Suma:',m(6,5),'lei'),line('inclusiv TVA:',m(7,6),'lei'),line('Casier:',m(8,7))),
+legend([['1','ziua în care se primesc banii'],['2','firma care încasează, adică vânzătorul'],['3','codul fiscal al acelei firme'],['4','persoana care aduce banii'],['5','motivul plății, de exemplu vânzarea mărfurilor'],['6','suma totală; pe formular se scrie și în litere'],['7','TVA din sumă'],['8','cine primește banii și semnează']]))});
+return card(h3('Completează dispoziția de încasare'),p('FE „Firma Mea” SRL a vândut la '+data+' firmei FE „Firma Ta” SRL: hârtie A4, '+q1+' pachete × '+p1+' lei cu TVA; marchere, '+q2+' buc × '+p2+' lei fără TVA.'),p('Casier: Grosu Sergiu, departamentul Comercial, FE „Firma Mea” SRL, cod fiscal 1001003250100, cont TVA 0309012, cont MD0000102224000101, banca CFEM, MD2X001, Chișinău, str. M. Costin 26/2, of. 223. Cumpărător: Magu Viorica, departamentul Comercial, FE „Firma Ta”.','mut'),...c.fields,c.button,c.fb)}
+const ITEMS=[['Alegere multiplă cu calcul',2,tvaItem],['Spații libere',2,fillItem],['Adevărat sau fals',4,tfItem],['Asociere A – B',5,abItem],['Soluții la un conflict',6,solItem],['Analiza SWOT',8,swotItem],['Studiu de caz: ordinea etapelor',8,orderItem],['Calculul salariului',10,payItem],['Vânzări planificate',12,salesItem],['Dispoziția de încasare',8,cashItem]];
+let exam=null;
+function history(){try{return JSON.parse(store.get('exams'))||[]}catch(e){return[]}}
+function makeExam(){const box=el('div',{class:'stack'}),max=ITEMS.reduce((s,x)=>s+x[1],0),K=ITEMS.length;let timer=null;
+const rows=got=>el('div',{},...ITEMS.map((t,i)=>el('div',{class:'num'},el('i',{},String(i+1)),el('span',{},t[0]),el('b',{},got?fmt(got[i]||0).replace(',00','')+' / '+t[1]:t[1]+' p.'))));
+const intro=()=>box.replaceChildren(card(h3('Proba după modelul de test'),p(max+' puncte, 135 de minute.','mut'),rows()),card(h3('Ia cu tine'),p('Calculator, pixuri și maculator.')),el('button',{class:'cta',onclick:()=>run(true)},'Rezolvă varianta model'),el('button',{onclick:()=>run(false)},'Variantă nouă'),...(history().length?[card(h3('Rezultatele tale'),table(['Data','Punctaj','Minute'],history().map(x=>[x.d,x.n+' / '+(x.m||11),x.min])))]:[]));
+function run(model){clearInterval(timer);const got={},parts=ITEMS.map((t,i)=>t[2](model,n=>{got[i]=n}));
+let k=0;const t0=Date.now();const lab=el('p',{class:'mut'}),clock=el('p',{class:'mut'}),fill=el('div'),body=el('div',{class:'stack'},...parts),name=h2('');
+const tick=()=>{const s=Math.max(0,135*60-Math.round((Date.now()-t0)/1000));clock.textContent=s?'Timp rămas: '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Timpul a expirat.'};tick();timer=setInterval(tick,1000);
+const prev=el('button',{onclick:()=>go(k-1)},'Înapoi'),next=el('button',{class:'cta',onclick:()=>k<K-1?go(k+1):end()},'Următorul');
+const view=()=>box.replaceChildren(clock,lab,el('div',{class:'bar'},fill),name,body,el('div',{class:'row'},prev,next));
+const go=i=>{k=i;parts.forEach((x,j)=>x.hidden=j!==k);lab.textContent='Subiectul '+(k+1)+' din '+K+' · '+ITEMS[k][1]+' p. · apasă „Verifică” înainte să treci mai departe';name.textContent=ITEMS[k][0];fill.style.width=(k+1)/K*100+'%';prev.disabled=!k;next.textContent=k<K-1?'Următorul':'Finalizează';window.scrollTo(0,0)};
+const end=()=>{clearInterval(timer);const n=r2(Object.values(got).reduce((s,x)=>s+x,0)),min=Math.max(1,Math.round((Date.now()-t0)/60000));
+store.set('exams',JSON.stringify([{d:new Date().toLocaleDateString('ro-RO'),n,m:max,min},...history()].slice(0,20)));
+box.replaceChildren(card(el('div',{class:'score'},String(n).replace('.',',')+' / '+max),p('Timp: '+min+' min. La soluții și SWOT te-ai apreciat singur.','mut')),card(rows(got)),el('button',{onclick:()=>{view();go(0)}},'Revezi răspunsurile'),el('button',{class:'cta',onclick:intro},'Examen nou'));window.scrollTo(0,0);confetti()};
+view();go(0)}
+intro();return box}
 const V={
 'Teorie':()=>{const i=el('input',{type:'text',value:store.get('lansare')||'',placeholder:'ex. 15.10.2026',oninput:e=>store.set('lansare',e.target.value)});
 const hero=el('div',{class:'hero'},el('div',{},el('b',{},'Hai la învățat!'),p('Fiecare răspuns corect îți aduce 10 XP.','mut')));
@@ -150,7 +258,8 @@ const path=el('div',{class:'path'},...[['Teste','Teste rapide','--teal','--deep'
 return[hero,path,card(h3('Firma de exercițiu'),p('O firmă simulată care funcționează ca una reală, cu bani și mărfuri virtuale. Rețeaua este condusă de Centrala Firmelor de Exercițiu.')),
 card(h3('Etapele înființării'),el('ol',{},...['Ideea de afaceri','Forma de organizare și organigrama','Actele și înregistrarea la Centrală','Denumire, slogan, logo','Regulament intern','Plan de afaceri','Lansarea firmei'].map(x=>el('li',{},x)))),
 card(h3('Lansarea firmei tale'),field('Data lansării (noteaz-o și memoreaz-o)',i)),
-h2('Departamente'),el('div',{class:'group'},...Object.entries(FUNC).map(([k,v])=>fold(k,p(v)))),
+h2('Departamente'),el('div',{class:'group'},...Object.entries(FUNC).map(([k,v])=>fold(k,p(v),...terms(DEPT[k])))),
+h2('Noțiuni pe teme'),el('div',{class:'group'},...themes()),
 fold('Documente',table(['Domeniu','Documente'],[['Resurse umane','CV, scrisoare de intenție, fișa postului, ordin de angajare, pontaj'],['Contabilitate','Factură fiscală, ordin de plată, dispoziție de încasare și de plată'],['Comercial','Act de achiziție, scrisoare de ofertă și de comandă'],['Generale','Plan de afaceri, regulament intern, catalog, lista de prețuri']])),
 fold('Formule',list(['TVA = preț fără TVA × 20%','Preț fără TVA = preț cu TVA ÷ 1,2','CAM = brut × 9%','Impozit = (brut − CAM − 2.475) × 12%','Net = brut − CAM − impozit']))]},
 'Glosar':()=>{const box=el('div',{class:'stack'});
@@ -159,32 +268,13 @@ const seg=el('div',{class:'seg'},...Object.keys(sub).map(n=>el('button',{onclick
 const go=n=>{[...seg.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));box.replaceChildren(...sub[n]())};go('Termeni');return[seg,box]},
 'Teste':()=>{const box=el('div',{class:'stack'});
 const sub={'Grilă':()=>[p('Alege un singur răspuns.','mut'),lesson()],
-'Exerciții':()=>[h2('5 spații libere'),again('Alte enunțuri',()=>el('div',{class:'stack'},...pick(GAP,5).map(g=>textCheck(g[0],g[1])))),h2('Potrivire A – B'),again('Alt set',()=>matching(pick(PAIRS,1)[0])),h2('Lansare'),...LQ.map(q=>textCheck(q[0],q[1]))]};
+'Exerciții':()=>[h2('5 spații libere'),again('Alte enunțuri',()=>el('div',{class:'stack'},...pick(GAP,5).map(g=>textCheck(g[0],g[1])))),h2('Potrivire A – B'),again('Alt set',()=>matching(pick(PAIRS,1)[0])),h2('Adevărat sau fals'),again('Alte afirmații',()=>tfItem(false)),h2('Ordinea etapelor'),again('Încă o dată',()=>orderItem()),h2('Lansare'),...LQ.map(q=>textCheck(q[0],q[1]))]};
 const seg=el('div',{class:'seg'},...Object.keys(sub).map(n=>el('button',{onclick:()=>go(n)},n)));
 const go=n=>{[...seg.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));box.replaceChildren(...sub[n]())};go('Grilă');return[seg,box]},
 'Examen':()=>[exam||(exam=makeExam())],
-'Deschise':()=>[h2('Funcția departamentului'),...Object.keys(FUNC).map(k=>funQ(k)),h2('Propune soluții'),...SOL.map(x=>solQ(x)),h2('Avantaje și dezavantaje'),...AD.map(x=>adQ(x)),h2('Din planul de afaceri'),...PQ.map(x=>open(x[0],[p(x[1])]))],
-'Calcule':()=>[h2('Vânzări'),again('Alte date',()=>sales()),h2('Salariul tău'),own(),h2('Alt salariu'),again('Alt salariu',()=>salary(rnd(14,23)*1000)),h2('Factură'),again('Altă factură',()=>invoice())]
+'Deschise':()=>[h2('Definiții din glosar'),again('Alte definiții',()=>el('div',{class:'stack'},...pick(GLOS,4).map(g=>defQ(g)))),h2('Funcția departamentului'),...Object.keys(FUNC).map(k=>funQ(k)),h2('Analiza SWOT'),swotItem(),h2('Propune soluții'),solQ(CONFLICT),...SOL.map(x=>solQ(x)),h2('Avantaje și dezavantaje'),...AD.map(x=>adQ(x)),h2('Din planul de afaceri'),...PQ.map(x=>open(x[0],[p(x[1])]))],
+'Calcule':()=>[h2('Vânzări'),again('Alte date',()=>sales()),h2('Salariul tău'),own(),h2('Alt salariu'),again('Alt salariu',()=>salary(rnd(14,23)*1000)),h2('Exercițiu: factura'),again('Altă factură',()=>invoice()),h2('Generator de factură'),invoiceMaker(),h2('Dispoziția de încasare'),again('Alte date',()=>cashItem(false))]
 };
-const SUBJ=['Alegere multiplă','Funcția departamentului','Spații libere','Potrivire A – B','Propune soluții','Avantaje și dezavantaje','Planul de afaceri','Lansarea firmei','Calculul vânzărilor','Impozitul din salariu','Completarea facturii'];
-let exam=null;
-function history(){try{return JSON.parse(store.get('exams'))||[]}catch(e){return[]}}
-function makeExam(){const box=el('div',{class:'stack'});
-const intro=()=>box.replaceChildren(card(h3('Ce este la examen'),el('div',{},...SUBJ.map((t,i)=>el('div',{class:'num'},el('i',{},String(i+1)),el('span',{},t))))),card(h3('Ia cu tine'),p('Calculator, pixuri și maculator.')),el('button',{class:'cta',onclick:run},'Începe examenul'),...(history().length?[card(h3('Rezultatele tale'),table(['Data','Punctaj','Minute'],history().map(x=>[x.d,x.n+' / 11',x.min])))]:[]));
-function run(){const res={},got={},d=n=>g=>{res[n]=g};
-const q7=pick(PQ,1)[0],q8=pick(LQ,1)[0];
-const parts=[quiz(pick(MC,1)[0],d(0)),funQ(pick(Object.keys(FUNC),1)[0],d(1)),
-el('div',{class:'stack'},...pick(GAP,5).map((g,i)=>textCheck(g[0],g[1],ok=>{got[i]=ok;if(Object.keys(got).length===5)res[2]=Object.values(got).every(Boolean)}))),
-matching(pick(PAIRS,1)[0],d(3)),solQ(pick(SOL,1)[0],d(4)),adQ(pick(AD,1)[0],d(5)),open(q7[0],[p(q7[1])],d(6)),textCheck(q8[0],q8[1],d(7)),sales(d(8)),own(d(9)),invoice(d(10))];
-let k=0,t0=Date.now();
-const lab=el('p',{class:'mut'}),fill=el('div'),body=el('div',{class:'stack'},...parts),name=h2('');
-const prev=el('button',{onclick:()=>go(k-1)},'Înapoi'),next=el('button',{class:'cta',onclick:()=>k<10?go(k+1):end()},'Următorul');
-const go=i=>{k=i;parts.forEach((x,j)=>x.hidden=j!==k);lab.textContent='Subiectul '+(k+1)+' din 11';name.textContent=SUBJ[k];fill.style.width=(k+1)/11*100+'%';prev.disabled=!k;next.textContent=k<10?'Următorul':'Finalizează';window.scrollTo(0,0)};
-const end=()=>{const n=Object.values(res).filter(Boolean).length,min=Math.max(1,Math.round((Date.now()-t0)/60000));
-store.set('exams',JSON.stringify([{d:new Date().toLocaleDateString('ro-RO'),n,min},...history()].slice(0,20)));
-box.replaceChildren(card(el('div',{class:'score'},n+' / 11'),p('Timp: '+min+' min. La întrebările deschise te-ai apreciat singur.','mut')),card(el('div',{},...SUBJ.map((t,i)=>el('div',{class:'num'},el('i',{},String(i+1)),el('span',{},t),el('b',{},res[i]===undefined?'—':res[i]?'✓':'✗'))))),el('button',{onclick:()=>{box.replaceChildren(lab,el('div',{class:'bar'},fill),name,body,el('div',{class:'row'},prev,next));go(0)}},'Revezi răspunsurile'),el('button',{class:'cta',onclick:run},'Examen nou'));window.scrollTo(0,0);confetti()};
-box.replaceChildren(lab,el('div',{class:'bar'},fill),name,body,el('div',{class:'row'},prev,next));go(0)}
-intro();return box}
 const ICON={'Teorie':'M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a1 1 0 0 0 1 1h14','Glosar':'M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z','Teste':'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2','Examen':'M12 4 2 9l10 5 10-5zM6 11v5c3 3 9 3 12 0v-5M22 9v6','Deschise':'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3','Calcule':'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h1M12 12h0M16 12h0M8 16h1M12 16h0M16 16h0'};
 function show(n){$('title').textContent=n;$('app').replaceChildren(...V[n]());[...$('nav').children].forEach(b=>b.setAttribute('aria-current',b.dataset.n===n));store.set('tab',n)}
 Object.keys(V).forEach(n=>{const b=el('button',{'data-n':n,onclick:()=>{show(n);window.scrollTo(0,0)}});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[n]+'"/></svg>';b.append(n);$('nav').append(b)});
